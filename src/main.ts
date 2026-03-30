@@ -19,7 +19,7 @@ import {
   type RealtimeEventBus, type RealtimeMiddleware,
   type RealtimeRoute,
   type RealtimeRoutesProvider,
-} from '@/shared/realtime/src/core_original'
+} from '@/shared/realtime/src/core.ts'
 
 // --- Mock Adapter ---
 class MockRealtimeAdapter implements RealtimeAdapter<RawPayload> {

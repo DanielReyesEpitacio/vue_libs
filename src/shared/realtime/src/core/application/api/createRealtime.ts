@@ -10,7 +10,7 @@ import {
   type RealtimeMiddleware,
   RealtimeOrchestrator,
   type RealtimeRoutesProvider,
-} from '@/shared/realtime/src/core_original.ts'
+} from '@/shared/realtime/src/core.ts'
 
 export interface RealtimeApi<T> {
   handler: RealtimeHandler
