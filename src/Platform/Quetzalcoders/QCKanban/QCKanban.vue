@@ -139,6 +139,7 @@ defineExpose({ createItem, updateItem, deleteItem })
   padding: 1rem;
   border: 1px solid #ddd;
   border-radius: 8px;
+  overflow-y: auto;
 }
 
 .qc__kanban-column-header {

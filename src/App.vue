@@ -1,7 +1,6 @@
 <script setup lang="ts">
 import { ref, useTemplateRef } from 'vue'
 import QCKanban from '@/Platform/Quetzalcoders/QCKanban/QCKanban.vue'
-import type { QCKanbanItemMovedEvent } from '@/Platform/Quetzalcoders/QCKanban/types.ts'
 
 const columns = [
   {
@@ -95,6 +94,12 @@ const moved = (e:unknown)=>{
       :columns="columns"
       @item-moved="moved"
     >
+      <template #column.header="{ title, column }">
+        <div style="display: flex; justify-content: space-between; align-items: center">
+          <span>{{title}}</span>
+          <span>{{tasks.filter(e => e.columnKey === column.key).length}}</span>
+        </div>
+      </template>
       <template #item="{ item }">
         <v-card style="cursor: move" class="mb-2">
           <v-card-title>{{ item.data.title }}</v-card-title>
