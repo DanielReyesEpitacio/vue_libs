@@ -13,3 +13,9 @@ export type CQKanbanProps<TData> = {
   columns: CQKanbanColumn[]
   defaultItems?: CQKanbanItem<TData>[]
 }
+
+export type QCKanbanItemMovedEvent<T> = {
+  item: CQKanbanItem<T>
+  fromColumn: CQKanbanColumn
+  toColumn: CQKanbanColumn
+}

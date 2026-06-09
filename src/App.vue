@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { ref, useTemplateRef } from 'vue'
 import QCKanban from '@/Platform/Quetzalcoders/QCKanban/QCKanban.vue'
+import type { QCKanbanItemMovedEvent } from '@/Platform/Quetzalcoders/QCKanban/types.ts'
 
 const columns = [
   {
@@ -80,7 +81,9 @@ const removeTask = (taskId:number)=>{
   tasks.value = tasks.value.filter(t => t.id !== taskId);
 }
 
-
+const moved = (e:unknown)=>{
+  console.log(e)
+}
 
 </script>
 
@@ -90,6 +93,7 @@ const removeTask = (taskId:number)=>{
       ref="kanbanRef"
       v-model:items="tasks"
       :columns="columns"
+      @item-moved="moved"
     >
       <template #item="{ item }">
         <v-card style="cursor: move" class="mb-2">
