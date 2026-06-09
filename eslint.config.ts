@@ -21,10 +21,16 @@ export default defineConfigWithVueTs(
 
   pluginVue.configs['flat/essential'],
   vueTsConfigs.recommended,
-  
+
   {
     ...pluginVitest.configs.recommended,
     files: ['src/**/__tests__/*'],
+  },
+  {
+    name: 'app/rules',
+    rules:{
+      'vue/valid-v-slot':['error', {allowModifiers: true}]
+    }
   },
   skipFormatting,
 )

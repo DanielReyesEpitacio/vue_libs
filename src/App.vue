@@ -15,6 +15,10 @@ const columns = [
     key: 'done',
     title: 'Terminado',
   },
+  {
+    key:'stop',
+    title:'Detenido'
+  }
 ]
 
 const tasks = ref([
@@ -41,17 +45,6 @@ async function onItemMoved(event: unknown) {
   console.log("Item movido",event);
 }
 
-async function onItemCreated(item: unknown) {
-  console.log("Item creado",item);
-}
-
-async function onItemUpdated(item: unknown) {
-  console.log("item actualizado",item)
-}
-
-async function onItemDeleted(item: unknown) {
-  console.log("Item deleted",item);
-}
 
 watch(tasks,()=>{
   console.log("Las tareas",tasks.value)
@@ -65,12 +58,11 @@ watch(tasks,()=>{
     v-model:items="tasks"
     :columns="columns"
     @item-moved="onItemMoved"
-    @item-created="onItemCreated"
-    @item-updated="onItemUpdated"
-    @item-deleted="onItemDeleted"
   >
-    <template #item="{ item }">
-      {{ item.data.title }}
-    </template>
+      <template #column>
+        <v-sheet color="primary">
+
+        </v-sheet>
+      </template>
   </QCKanban>
 </template>

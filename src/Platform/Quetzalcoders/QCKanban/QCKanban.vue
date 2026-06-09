@@ -1,6 +1,6 @@
 <script setup lang="ts" generic="TData">
 import { computed, ref } from 'vue'
-import type { CQKanbanItem, CQKanbanProps } from './types'
+import type { CQKanbanColumn, CQKanbanItem, CQKanbanProps } from './types'
 
 const props = defineProps<CQKanbanProps<TData>>()
 
@@ -12,6 +12,12 @@ const emit = defineEmits<{
       toColumn: string | number
     },
   ]
+}>()
+
+defineSlots<{
+  'column'(props: { column: CQKanbanColumn }): unknown
+  'column.header'(props: { title?: string; column: CQKanbanColumn }): unknown
+  'item'(props: { item: CQKanbanItem<TData> }): unknown
 }>()
 
 const modelItems = defineModel<CQKanbanItem<TData>[]>('items')
@@ -95,19 +101,22 @@ defineExpose({ createItem, updateItem, deleteItem })
       @dragover.prevent
       @drop="drop(column.key)"
     >
-      <div class="qc__kanban-column-header">
-        {{ column.title ?? column.key }}
-      </div>
+      <slot name="column.header" :column="column" :title="column.title">
+        <div class="qc__kanban-column-header">
+          {{ column.title ?? column.key }}
+        </div>
+      </slot>
 
       <div
         v-for="item in items.filter((x) => x.columnKey === column.key)"
         :key="item.id"
-        class="qc__kanban-card"
         draggable="true"
         @dragstart="dragStart(item.id)"
       >
         <slot name="item" :item="item">
-          {{ item.data }}
+          <div class="qc__kanban-card">
+            {{ item.data }}
+          </div>
         </slot>
       </div>
     </div>
