@@ -15,7 +15,7 @@ const emit = defineEmits<{
 }>()
 
 defineSlots<{
-  'column'(props: { column: CQKanbanColumn }): unknown
+  'column'(props: { column: CQKanbanColumn; items: CQKanbanItem<TData>[] }): unknown
   'column.header'(props: { title?: string; column: CQKanbanColumn }): unknown
   'item'(props: { item: CQKanbanItem<TData> }): unknown
 }>()
@@ -101,24 +101,26 @@ defineExpose({ createItem, updateItem, deleteItem })
       @dragover.prevent
       @drop="drop(column.key)"
     >
-      <slot name="column.header" :column="column" :title="column.title">
-        <div class="qc__kanban-column-header">
-          {{ column.title ?? column.key }}
-        </div>
-      </slot>
-
-      <div
-        v-for="item in items.filter((x) => x.columnKey === column.key)"
-        :key="item.id"
-        draggable="true"
-        @dragstart="dragStart(item.id)"
-      >
-        <slot name="item" :item="item">
-          <div class="qc__kanban-card">
-            {{ item.data }}
+      <slot name="column" :column="column" :items="items.filter((x) => x.columnKey === column.key)">
+        <slot name="column.header" :column="column" :title="column.title">
+          <div class="qc__kanban-column-header">
+            {{ column.title ?? column.key }}
           </div>
         </slot>
-      </div>
+
+        <div
+          v-for="item in items.filter((x) => x.columnKey === column.key)"
+          :key="item.id"
+          draggable="true"
+          @dragstart="dragStart(item.id)"
+        >
+          <slot name="item" :item="item">
+            <div class="qc__kanban-card">
+              {{ item.data }}
+            </div>
+          </slot>
+        </div>
+      </slot>
     </div>
   </div>
 </template>
@@ -127,7 +129,8 @@ defineExpose({ createItem, updateItem, deleteItem })
 .qc__kanban-container {
   display: flex;
   gap: 1rem;
-  align-items: flex-start;
+  align-items: stretch;
+  height: 100%;
 }
 
 .qc__kanban-column {

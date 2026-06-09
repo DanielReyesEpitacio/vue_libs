@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref, watch } from 'vue'
+import { ref, useTemplateRef } from 'vue'
 import QCKanban from '@/Platform/Quetzalcoders/QCKanban/QCKanban.vue'
 
 const columns = [
@@ -16,9 +16,9 @@ const columns = [
     title: 'Terminado',
   },
   {
-    key:'stop',
-    title:'Detenido'
-  }
+    key: 'stop',
+    title: 'Detenido',
+  },
 ]
 
 const tasks = ref([
@@ -29,40 +29,76 @@ const tasks = ref([
       title: 'Implementar login',
     },
   },
-]);
-
-const addTask = ()=>{
-  tasks.value.push({
+  {
     id:2,
-    columnKey: "todo",
+    columnKey: 'todo',
     data:{
-      title: 'Generar nuevos procesos'
+      title:'Notificar cambios'
     }
-  })
+  },
+  {
+    id:3,
+    columnKey: 'stop',
+    data:{
+      title:'Mejorar experiencia UX'
+    }
+  },
+  {
+    id:4,
+    columnKey: 'doing',
+    data:{
+      title:'Mejorar organizacion de codigo'
+    }
+  },
+  {
+    id:5,
+    columnKey: 'done',
+    data:{
+      title:'Continuar proceso'
+    }
+  },
+  {
+    id:6,
+    columnKey: 'done',
+    data:{
+      title:'Cambiar libreria de kanban'
+    }
+  },
+  {
+    id:7,
+    columnKey: 'done',
+    data:{
+      title:'Ver peliculas'
+    }
+  }
+])
+
+const kanbanRef = useTemplateRef<typeof QCKanban>('kanbanRef');
+
+
+const removeTask = (taskId:number)=>{
+  tasks.value = tasks.value.filter(t => t.id !== taskId);
 }
 
-async function onItemMoved(event: unknown) {
-  console.log("Item movido",event);
-}
 
 
-watch(tasks,()=>{
-  console.log("Las tareas",tasks.value)
-})
 </script>
 
 <template>
-
-  <v-btn @click="addTask">Agregar</v-btn>
-  <QCKanban
-    v-model:items="tasks"
-    :columns="columns"
-    @item-moved="onItemMoved"
-  >
-      <template #column>
-        <v-sheet color="primary">
-
-        </v-sheet>
+  <div style="height: 50vh">
+    <QCKanban
+      ref="kanbanRef"
+      v-model:items="tasks"
+      :columns="columns"
+    >
+      <template #item="{ item }">
+        <v-card style="cursor: move" class="mb-2">
+          <v-card-title>{{ item.data.title }}</v-card-title>
+          <v-card-actions>
+            <v-btn @click="removeTask(item.id as number)">Eliminar</v-btn>
+          </v-card-actions>
+        </v-card>
       </template>
-  </QCKanban>
+    </QCKanban>
+  </div>
 </template>
