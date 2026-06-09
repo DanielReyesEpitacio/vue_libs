@@ -1,5 +1,5 @@
 import { createApp } from 'vue'
-import App from './App.vue'
+import AppOld from './App_old.vue'
 import router from './router'
 
 import 'vuetify/styles'
@@ -20,6 +20,7 @@ import {
   type RealtimeRoute,
   type RealtimeRoutesProvider,
 } from '@/shared/realtime/src/core.ts'
+import App from '@/App.vue'
 
 // --- Mock Adapter ---
 class MockRealtimeAdapter implements RealtimeAdapter<RawPayload> {
